@@ -9,7 +9,7 @@
     "lint-staged": "^17.6.0",
     "textlint": "^16.1.3",
     "textlint-rule-preset-ja-spacing": "^3.0.4",
-    "textlint-rule-preset-ja-technical-writing": "^12.0.2"
+    "textlint-rule-preset-ja-technical-writing": "^12.1.0"
   },
   "lint-staged": {
     "*.md": "textlint"
