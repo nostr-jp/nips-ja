@@ -4,8 +4,11 @@ NIPsは、**Nostr Implementation Possibilities**の略称である。
 
 本文書は、[Nostr](https://github.com/nostr-protocol/nostr)互換のリレーおよびクライアントソフトウェアによって実装されうるものを文書化するために存在している。
 
+NIPs listed here are not a protocol checklist. Nothing forces any software to implement any NIP. Each app picks the subset relevant to its use case. Don't implement something just because it exists in this repo. Other standards and NIPs may exist outside this repository (e.g. as pull requests) and may already be deployed in the wild -- they should also be considered for implementation.
+
 ---
 
+<<<<<<< HEAD
 - [仕様一覧](#仕様一覧)
 - [イベント種別(kind)](#イベント種別kind)
 - [メッセージ型](#メッセージ型)
@@ -17,11 +20,23 @@ NIPsは、**Nostr Implementation Possibilities**の略称である。
 - [このリポジトリの仕組み](#このリポジトリの仕組み)
 - [破壊的変更](#破壊的変更)
 - [ライセンス](#ライセンス)
+=======
+- [List](#list)
+- [Event Kinds](#event-kinds)
+- [Message Types](#message-types)
+  - [Client to Relay](#client-to-relay)
+  - [Relay to Client](#relay-to-client)
+- [Criteria for acceptance of NIPs](#criteria-for-acceptance-in-this-repository)
+- [Is this repository a centralizing factor?](#is-this-repository-a-centralizing-factor)
+- [How this repository works](#how-this-repository-works)
+- [License](#license)
+>>>>>>> upstream/master
 
 ---
 
 ## 仕様一覧
 
+<<<<<<< HEAD
 - [NIP-01: 基本的なプロトコルフローの説明](01.md)
 - [NIP-02: フォローリスト](02.md)
 - [NIP-03: イベントに対するOpenTimestamps認証](03.md)
@@ -68,12 +83,63 @@ NIPsは、**Nostr Implementation Possibilities**の略称である。
 - [NIP-51: リスト](51.md)
 - [NIP-52: カレンダーイベント](52.md)
 - [NIP-53: ライブアクティビティ](53.md)
+=======
+- [NIP-01: Basic protocol flow description](01.md)
+- [NIP-02: Follow List](02.md)
+- ~~[NIP-03: OpenTimestamps Attestations for Events](03.md) --- **unrecommended**: vulnerable to one specific attack, needs update~~
+- ~~[NIP-04: Encrypted Direct Message](04.md) --- **unrecommended**: deprecated in favor of [NIP-17](17.md)~~
+- [NIP-05: Mapping Nostr keys to DNS-based internet identifiers](05.md)
+- ~~[NIP-06: Basic key derivation from mnemonic seed phrase](06.md) --- **unrecommended**: prefer a single nsec~~
+- [NIP-07: `window.nostr` capability for web browsers](07.md)
+- ~~[NIP-08: Handling Mentions](08.md) --- **unrecommended**: deprecated in favor of [NIP-27](27.md)~~
+- [NIP-09: Event Deletion Request](09.md)
+- [NIP-10: Text Notes and Threads](10.md)
+- [NIP-11: Relay Information Document](11.md)
+- [NIP-13: Proof of Work](13.md)
+- [NIP-14: Subject tag in text events](14.md)
+- ~~[NIP-15: Nostr Marketplace (for resilient marketplaces)](15.md) --- **unrecommended**: too complicated, try [99](99.md) instead~~
+- [NIP-17: Private Direct Messages](17.md)
+- [NIP-18: Reposts](18.md)
+- [NIP-19: bech32-encoded entities](19.md)
+- [NIP-21: `nostr:` URI scheme](21.md)
+- [NIP-22: Comment](22.md)
+- [NIP-23: Long-form Content](23.md)
+- [NIP-24: Extra metadata fields and tags](24.md)
+- [NIP-25: Reactions](25.md)
+- ~~[NIP-26: Delegated Event Signing](26.md) --- **unrecommended**: adds unnecessary burden for little gain~~
+- [NIP-27: Text Note References](27.md)
+- ~~[NIP-28: Public Chat](28.md) --- **unrecommended**: try [NIP-29](29.md) instead~~
+- [NIP-29: Relay-based Groups](29.md)
+- [NIP-30: Custom Emoji](30.md)
+- ~~[NIP-31: Dealing with Unknown Events](31.md) --- **unrecommended**: unnecessarily bloated~~
+- [NIP-32: Labeling](32.md)
+- [NIP-34: `git` stuff](34.md)
+- [NIP-35: Torrents](35.md)
+- [NIP-36: Sensitive Content](36.md)
+- [NIP-37: Draft Wraps](37.md)
+- [NIP-38: User Statuses](38.md)
+- [NIP-39: Linking Profiles to Other Platforms](39.md)
+- [NIP-40: Expiration Timestamp](40.md)
+- [NIP-42: Authentication of clients to relays](42.md)
+- [NIP-43: Relay Access Metadata and Requests](43.md)
+- [NIP-44: Encrypted Payloads (Versioned)](44.md)
+- [NIP-45: Counting results](45.md)
+- [NIP-46: Nostr Remote Signing](46.md)
+- [NIP-47: Nostr Wallet Connect](47.md)
+- [NIP-48: Bridged Events](48.md)
+- [NIP-49: Private Key Encryption (`ncryptsec`)](49.md)
+- [NIP-50: Search Capability](50.md)
+- [NIP-51: Lists](51.md)
+- [NIP-52: Calendar Events](52.md)
+- [NIP-53: Live Streaming and Spaces](53.md)
+>>>>>>> upstream/master
 - [NIP-54: Wiki](54.md)
 - [NIP-55: アンドロイド署名アプリ](55.md)
 - [NIP-56: 通報](56.md)
 - [NIP-57: Lightning Zaps](57.md)
 - [NIP-58: バッジ](58.md)
 - [NIP-59: Gift Wrap](59.md)
+<<<<<<< HEAD
 - [NIP-60: カシューウォレット](60.md)
 - [NIP-61: ナッツzaps](61.md)
 - [NIP-64: チェス (PGN)](64.md)
@@ -235,6 +301,55 @@ NIPsは、**Nostr Implementation Possibilities**の略称である。
 [NKBIP-02]: https://wikistr.com/nkbip-02
 [blossom]: https://github.com/hzrd149/blossom
 [Tidal-nostr]: https://wikistr.com/tidal-nostr
+=======
+- [NIP-5A: Static Websites (nsites)](5A.md)
+- [NIP-60: Cashu Wallet](60.md)
+- [NIP-61: Nutzaps](61.md)
+- [NIP-62: Request to Vanish](62.md)
+- [NIP-64: Chess (PGN)](64.md)
+- [NIP-65: Relay List Metadata](65.md)
+- [NIP-66: Relay Liveness Monitoring](66.md)
+- [NIP-67: EOSE Completeness Hint](67.md)
+- [NIP-68: Picture-first feeds](68.md)
+- [NIP-69: Peer-to-peer Order events](69.md)
+- [NIP-70: Protected Events](70.md)
+- [NIP-71: Video Events](71.md)
+- ~~[NIP-72: Moderated Communities](72.md) --- **unrecommended**: try [NIP-29](29.md) instead~~
+- [NIP-73: External Content IDs](73.md)
+- [NIP-75: Zap Goals](75.md)
+- [NIP-77: Negentropy Syncing](77.md)
+- [NIP-78: Application-specific data](78.md)
+- [NIP-7D: Forum Threads](7D.md)
+- [NIP-82: Software Applications](82.md)
+- [NIP-84: Highlights](84.md)
+- [NIP-85: Trusted Assertions](85.md)
+- [NIP-86: Relay Management API](86.md)
+- [NIP-87: Cashu and Fedimint Discoverability](87.md)
+- [NIP-88: Polls](88.md)
+- [NIP-89: Recommended Application Handlers](89.md)
+- ~~[NIP-90: Data Vending Machines](90.md) --- **unrecommended**: this got totally out of control, prefer use-case-specific microstandards~~
+- [NIP-92: Media Attachments Metadata (`imeta`)](92.md)
+- [NIP-94: File Metadata](94.md)
+- ~~[NIP-96: HTTP File Storage Integration](96.md) --- **unrecommended**: replaced by Blossom~~
+- [NIP-98: HTTP Auth](98.md)
+- [NIP-99: Classified Listings](99.md)
+- [NIP-A0: Voice Messages](A0.md)
+- [NIP-A3: payto: Payment Targets](A3.md)
+- [NIP-A4: Public Messages](A4.md)
+- [NIP-B0: Web Bookmarks](B0.md)
+- [NIP-B7: Blossom](B7.md)
+- ~~[NIP-BE: Nostr BLE Communications Protocol](BE.md) --- **unrecommended**: only implemented once and unclear whether it works, requires review~~
+- [NIP-C0: Code Snippets](C0.md)
+- [NIP-C7: Chats](C7.md)
+- [NIP-CC: Geocaching](CC.md)
+- [NIP-CD: Slash Commands](CD.md)
+- ~~[NIP-EE: E2EE Messaging using MLS Protocol](EE.md) --- **unrecommended**: superseded by the [Marmot Protocol](https://github.com/marmot-protocol/marmot)~~
+- [NIP-F4: Podcasts](F4.md)
+
+## Event Kinds
+
+For a human or machine-readable registry of most known event kinds refer to https://github.com/nostr-protocol/registry-of-kinds (or alternative registries following the same YAML schema). If you are using any kinds that you intend to be interoperable with other apps please submit their schema there.
+>>>>>>> upstream/master
 
 ## メッセージ型
 
@@ -260,6 +375,7 @@ NIPsは、**Nostr Implementation Possibilities**の略称である。
 | `AUTH`   | 認証チャレンジの送信                                    | [42](42.md) |
 | `COUNT`  | 要求されたイベントの計数結果                            | [45](45.md) |
 
+<<<<<<< HEAD
 新しいイベント種別(kind)を含むNIPsを提案する場合は、これらのリストも更新すること。
 
 ## 標準化済みタグ
@@ -358,6 +474,9 @@ NIPsは、**Nostr Implementation Possibilities**の略称である。
 
 
 ## NIPsの受け入れ基準
+=======
+## Criteria for acceptance in this repository
+>>>>>>> upstream/master
 
 1. (適用可能であれば) 少なくとも2つのクライアントと1つのリレーが完全に実装しているべきである。
 2. 理にかなっている必要がある。
@@ -367,9 +486,15 @@ NIPsは、**Nostr Implementation Possibilities**の略称である。
 
 ## このリポジトリは中央集権的な要素ではありませんか？
 
+<<<<<<< HEAD
 相互運用性を向上させるために誰もが従える標準を作成し、**後方互換性**を損なうことなく**物事を行うための1つの方法**を定義する必要がある。この目的のためには誰もが同じことに同意し、それら標準の中央集権型の目録を保持すること以外に道は無い。しかし、そのような目録があるからといってNostrの分散性が損なわれることはない。_中央の目録がプロトコルの要求を満たせない場合はいつでも異議を唱えることができ_、他の場所に移行して他の人がメンテナンスできる。
 
 フォークされ複数に分かれることも可能で、その際あるクライアントは一方に、別のクライアントはもう一方に、あるいは競合する両方の標準に準拠するクライアントもあるだろう。それはNostrの単純さ、開放性、相互運用性を少し損なうこととなるが、それでも短期的には全て機能するだろう。
+=======
+To promote interoperability, we need standards that everybody can follow, and we need them to define a **single way of doing each thing** without ever hurting **backwards-compatibility**, and for that purpose there is no way around getting everybody to agree on the same thing and keep a centralized index of these standards. However the fact that such an index exists doesn't hurt the decentralization of Nostr. _At any point the central index can be challenged if it is failing to fulfill the needs of the protocol_ and it can migrate to other places and be maintained by other people.
+
+It can even fork into multiple versions, and then some clients would go one way, others would go another way, and some clients would adhere to both competing standards. This would hurt the simplicity, openness and interoperability of Nostr a little, but everything would still work in the short term.
+>>>>>>> upstream/master
 
 このリポジトリへのコミット権を持っている著名なNostrソフトウェア開発者のリストがあるが、それはほとんど実用上の理由から存在している。私達が扱っているものの性質上、リポジトリの所有者はメンバーシップを取り消したり好きなように歴史を書き換えることができる。そして、それらの行為が不当であったり、悪事や邪悪なものと認識される場合、コミュニティは抗議の声を上げなければならない。
 
@@ -379,11 +504,15 @@ NIPsは、**Nostr Implementation Possibilities**の略称である。
 
 物事を標準化するためにこれら2つの方法がこのリポジトリでサポートされている。後者が望ましいが、このリポジトリの外で出現した標準をNIPに成文化し、後の人が参照して簡単に理解し実装できるようにする取り組みも行われる。しかし、他の人間のシステムと同様に、標準が有害であると考えられる場合に裁量が行われることは明らかである。
 
+<<<<<<< HEAD
 ## 破壊的変更
 
 [Breaking Changes](BREAKING.md)
 
 ## ライセンス
+=======
+## License
+>>>>>>> upstream/master
 
 全てのNIPsはパブリックドメインである。
 
